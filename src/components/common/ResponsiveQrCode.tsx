@@ -30,7 +30,7 @@ const ResponsiveQrCode = ({ data, sx }: ResponsiveQrCodeProps) => {
         type: "extra-rounded",
       },
       cornersSquareOptions: {
-        color: theme.colorSchemes.light.palette.primary.plainColor,
+        color: theme.colorSchemes.light.palette.neutral.plainColor,
         type: "extra-rounded",
       },
       cornersDotOptions: {
