@@ -1,5 +1,5 @@
 import * as _ from "lodash-es";
-import { useContext, useEffect, useMemo } from "react";
+import { use, useEffect, useMemo } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 import { FormattedMessage } from "react-intl";
 
@@ -18,7 +18,7 @@ interface ManualPaneProps {
 }
 
 const ManualPane = ({ game, isActive, onSubmit }: ManualPaneProps) => {
-  const { trackEvent } = useContext(AnalyticsContext);
+  const { trackEvent } = use(AnalyticsContext);
 
   const form = useForm<AddPlayerFormFields>({
     mode: "onChange",

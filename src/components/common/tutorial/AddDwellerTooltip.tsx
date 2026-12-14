@@ -1,4 +1,4 @@
-import { useContext } from "react";
+import { use } from "react";
 import { FormattedMessage } from "react-intl";
 
 import AdsClickIcon from "@mui/icons-material/AdsClick";
@@ -20,7 +20,7 @@ const AddDwellerTooltip = ({
   disabled,
   ...otherProps
 }: AddDwellerTooltipProps) => {
-  const { showAddDwellerTooltip } = useContext(TutorialContext);
+  const { showAddDwellerTooltip } = use(TutorialContext);
 
   return (
     <TutorialTooltip

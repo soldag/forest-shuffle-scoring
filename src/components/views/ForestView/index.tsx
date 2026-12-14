@@ -1,4 +1,4 @@
-import { useContext, useMemo, useState } from "react";
+import { use, useMemo, useState } from "react";
 import { useMediaQuery } from "usehooks-ts";
 
 import { Box, Stack } from "@mui/joy";
@@ -42,7 +42,7 @@ const useResponsiveSize = () => {
 };
 
 const ForestView = requireGame(({ game }) => {
-  const { playerId, dispatch } = useContext(GameContext);
+  const { playerId, dispatch } = use(GameContext);
 
   const [isAddingWoodyPlant, setIsAddingWoodyPlant] = useState(false);
   const [selectedWoodyPlant, setSelectedWoodyPlant] =

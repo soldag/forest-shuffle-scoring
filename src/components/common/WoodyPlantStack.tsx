@@ -1,5 +1,5 @@
 import * as _ from "lodash-es";
-import { ReactNode, forwardRef, useEffect, useRef } from "react";
+import { ReactNode, useEffect, useRef } from "react";
 
 import { Box, Stack } from "@mui/joy";
 
@@ -23,24 +23,24 @@ interface SnapContainerProps {
   children: ReactNode;
 }
 
-const SnapContainer = forwardRef<HTMLElement, SnapContainerProps>(
-  ({ children }, ref) => (
-    <Box
-      ref={ref}
-      sx={{
-        display: "flex",
-        flexShrink: 0,
-        justifyContent: "center",
-        p: 2,
-        minWidth: { xs: "100vw", sm: 0 },
-        scrollSnapAlign: "start",
-      }}
-    >
-      {children}
-    </Box>
-  ),
+const SnapContainer = ({
+  ref,
+  children,
+}: SnapContainerProps & { ref?: React.Ref<HTMLElement> }) => (
+  <Box
+    ref={ref}
+    sx={{
+      display: "flex",
+      flexShrink: 0,
+      justifyContent: "center",
+      p: 2,
+      minWidth: { xs: "100vw", sm: 0 },
+      scrollSnapAlign: "start",
+    }}
+  >
+    {children}
+  </Box>
 );
-SnapContainer.displayName = "SnapContainer";
 
 export type WoodyPlantStackSize = "sm" | "md" | "lg";
 
@@ -63,7 +63,7 @@ const WoodyPlantStack = ({
   onDwellerClick,
   onWoodyPlantClick,
 }: WoodyPlantStackProps) => {
-  const woodyPlantSlotRefs = useRef<{ [key: string]: HTMLElement | null }>({});
+  const woodyPlantSlotsRef = useRef<{ [key: string]: HTMLElement | null }>({});
   const addButtonRef = useRef<HTMLElement>(null);
 
   const prevWoodyPlants = usePrevious(woodyPlants);
@@ -73,8 +73,8 @@ const WoodyPlantStack = ({
   // Clear orphaned refs
   useEffect(() => {
     const woodyPlantIds = woodyPlants.map((w) => w.id);
-    woodyPlantSlotRefs.current = _.pick(
-      woodyPlantSlotRefs.current,
+    woodyPlantSlotsRef.current = _.pick(
+      woodyPlantSlotsRef.current,
       woodyPlantIds,
     );
   }, [woodyPlants]);
@@ -92,7 +92,7 @@ const WoodyPlantStack = ({
       prevWoodyPlants.every((t2) => t1.id !== t2.id),
     );
     if (newWoodyPlant) {
-      woodyPlantSlotRefs.current[newWoodyPlant.id]?.scrollIntoView({
+      woodyPlantSlotsRef.current[newWoodyPlant.id]?.scrollIntoView({
         behavior: isScreenXs ? "instant" : "smooth",
         inline: "center",
       });
@@ -134,7 +134,7 @@ const WoodyPlantStack = ({
         <SnapContainer
           key={woodyPlant.id}
           ref={(ref) => {
-            woodyPlantSlotRefs.current[woodyPlant.id] = ref;
+            woodyPlantSlotsRef.current[woodyPlant.id] = ref;
           }}
         >
           <WoodyPlantSlot

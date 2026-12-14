@@ -159,11 +159,7 @@ const reducer: Reducer<State, GameAction> = (state, action) => {
 export const GameContextProvider = ({ children }: GameContextProviderProps) => {
   const [state, dispatch] = useReducer(reducer, defaultState);
 
-  return (
-    <GameContext.Provider value={{ ...state, dispatch }}>
-      {children}
-    </GameContext.Provider>
-  );
+  return <GameContext value={{ ...state, dispatch }}>{children}</GameContext>;
 };
 
 export default GameContext;

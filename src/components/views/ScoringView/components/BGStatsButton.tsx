@@ -1,4 +1,4 @@
-import { useCallback, useContext } from "react";
+import { use, useCallback } from "react";
 import { FormattedMessage, IntlShape, useIntl } from "react-intl";
 
 import { Button, ButtonProps } from "@mui/joy";
@@ -60,7 +60,7 @@ const BGStatsButton = ({
   ...otherProps
 }: BGStatsButtonProps) => {
   const intl = useIntl();
-  const { trackEvent } = useContext(AnalyticsContext);
+  const { trackEvent } = use(AnalyticsContext);
 
   const handleClick = useCallback(() => {
     trackEvent("bgstats-export");

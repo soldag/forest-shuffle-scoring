@@ -1,4 +1,4 @@
-import { useContext } from "react";
+import { use } from "react";
 import { FormattedMessage } from "react-intl";
 
 import KeyboardDoubleArrowRightIcon from "@mui/icons-material/KeyboardDoubleArrowRight";
@@ -22,7 +22,7 @@ const SwipeToAddTreeTooltip = ({
   disabled,
   ...otherProps
 }: SwipeToAddTreeTooltipProps) => {
-  const { showSwipeToAddTreeTooltip } = useContext(TutorialContext);
+  const { showSwipeToAddTreeTooltip } = use(TutorialContext);
   const isScreenXs = useBreakpoint((breakpoints) => breakpoints.only("xs"));
 
   return (

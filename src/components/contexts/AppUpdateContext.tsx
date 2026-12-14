@@ -50,7 +50,7 @@ export const AppUpdateContextProvider = ({
   }, []);
 
   return (
-    <AppUpdateContext.Provider
+    <AppUpdateContext
       value={{
         isUpdateAvailable: needRefresh,
         wasUpdateRejected,
@@ -60,7 +60,7 @@ export const AppUpdateContextProvider = ({
       }}
     >
       {children}
-    </AppUpdateContext.Provider>
+    </AppUpdateContext>
   );
 };
 

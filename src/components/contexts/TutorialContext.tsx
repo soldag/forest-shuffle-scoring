@@ -1,8 +1,8 @@
 import {
   ReactNode,
   createContext,
+  use,
   useCallback,
-  useContext,
   useEffect,
   useState,
 } from "react";
@@ -35,7 +35,7 @@ interface TutorialContextProviderProps {
 export const TutorialContextProvider = ({
   children,
 }: TutorialContextProviderProps) => {
-  const { game } = useContext(GameContext);
+  const { game } = use(GameContext);
 
   const [wasCompleted, setWasCompleted] = useLocalStorage(
     "tutorial-completed",
@@ -98,7 +98,7 @@ export const TutorialContextProvider = ({
   }, [showSwipeToAddTreeTooltip, hasSecondTree, wasCompleted, setWasCompleted]);
 
   return (
-    <TutorialContext.Provider
+    <TutorialContext
       value={{
         exchangeCardTooltipTarget,
         onCardClick,
@@ -109,7 +109,7 @@ export const TutorialContextProvider = ({
       }}
     >
       {children}
-    </TutorialContext.Provider>
+    </TutorialContext>
   );
 };
 

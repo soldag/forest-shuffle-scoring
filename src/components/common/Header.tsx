@@ -1,4 +1,4 @@
-import { useContext } from "react";
+import { use } from "react";
 import CountUp from "react-countup";
 import { useIntl } from "react-intl";
 import { useBoolean } from "usehooks-ts";
@@ -35,8 +35,8 @@ const Header = ({
   const intl = useIntl();
   const [, navigate] = useLocation();
 
-  const { locale, setLocale } = useContext(LocaleContext);
-  const { game, playerId, dispatch } = useContext(GameContext);
+  const { locale, setLocale } = use(LocaleContext);
+  const { game, playerId, dispatch } = use(GameContext);
 
   const {
     value: isResetModalOpen,

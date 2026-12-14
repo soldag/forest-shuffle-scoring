@@ -69,11 +69,11 @@ export const LocaleContextProvider = ({
   }, [storedLocale, setStoredLocale]);
 
   return (
-    <LocaleContext.Provider value={{ locale, setLocale }}>
+    <LocaleContext value={{ locale, setLocale }}>
       <IntlProvider locale={locale} messages={translations[locale]}>
         {children}
       </IntlProvider>
-    </LocaleContext.Provider>
+    </LocaleContext>
   );
 };
 

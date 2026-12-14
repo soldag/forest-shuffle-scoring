@@ -1,4 +1,4 @@
-import { useContext } from "react";
+import { use } from "react";
 import { FormattedMessage } from "react-intl";
 import { useBoolean } from "usehooks-ts";
 import { Link } from "wouter";
@@ -18,7 +18,7 @@ import { MAX_PLAYERS } from "@/utils/constants";
 import ForestSummary from "./ForestSummary";
 
 const Footer = () => {
-  const { scoringMode, game, playerId, dispatch } = useContext(GameContext);
+  const { scoringMode, game, playerId, dispatch } = use(GameContext);
 
   const {
     value: isAddPlayerDrawerOpen,

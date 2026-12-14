@@ -1,4 +1,4 @@
-import { forwardRef, useCallback } from "react";
+import { useCallback } from "react";
 
 import StyleIcon from "@mui/icons-material/Style";
 import { Input, InputProps } from "@mui/joy";
@@ -11,10 +11,12 @@ interface CaveCardCountInputProps extends Omit<
   onChange?: (value: number | null) => void;
 }
 
-const CaveCardCountInput = forwardRef<
-  HTMLInputElement,
-  CaveCardCountInputProps
->(({ value, onChange, ...remainingProps }, ref) => {
+const CaveCardCountInput = ({
+  ref,
+  value,
+  onChange,
+  ...remainingProps
+}: CaveCardCountInputProps & { ref?: React.Ref<HTMLInputElement> }) => {
   const handleChange = useCallback(
     (e: React.ChangeEvent<HTMLInputElement>) => {
       const value = parseInt(e.target.value, 10);
@@ -34,7 +36,6 @@ const CaveCardCountInput = forwardRef<
       onChange={handleChange}
     />
   );
-});
-CaveCardCountInput.displayName = "CaveCardCountInput";
+};
 
 export default CaveCardCountInput;

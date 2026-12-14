@@ -1,4 +1,4 @@
-import { useContext, useEffect } from "react";
+import { use, useEffect } from "react";
 import { useIntl } from "react-intl";
 
 import { useColorScheme, useTheme } from "@mui/joy";
@@ -15,7 +15,7 @@ const DocumentMetaProvider = () => {
   const effectiveMode = mode === "system" ? systemMode : mode;
 
   const intl = useIntl();
-  const { locale } = useContext(LocaleContext);
+  const { locale } = use(LocaleContext);
 
   useEffect(() => {
     document.documentElement.lang = locale;

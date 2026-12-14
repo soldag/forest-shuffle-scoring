@@ -1,4 +1,4 @@
-import { useContext } from "react";
+import { use } from "react";
 
 import { Stack } from "@mui/joy";
 
@@ -87,7 +87,7 @@ const DwellerSlot = ({
   onAdd,
   onDwellerClick,
 }: DwellerSlotProps) => {
-  const { exchangeCardTooltipTarget } = useContext(TutorialContext);
+  const { exchangeCardTooltipTarget } = use(TutorialContext);
 
   const dwellers = woodyPlant.dwellers[position];
   const canAddDweller =

@@ -1,4 +1,4 @@
-import { useContext } from "react";
+import { use } from "react";
 import { FormattedMessage } from "react-intl";
 
 import AdsClickIcon from "@mui/icons-material/AdsClick";
@@ -17,7 +17,7 @@ interface AddTreeTooltipProps extends Omit<
 }
 
 const AddTreeTooltip = ({ disabled, ...otherProps }: AddTreeTooltipProps) => {
-  const { showAddTreeTooltip } = useContext(TutorialContext);
+  const { showAddTreeTooltip } = use(TutorialContext);
 
   return (
     <TutorialTooltip

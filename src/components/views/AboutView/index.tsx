@@ -1,4 +1,4 @@
-import { ReactNode, useContext } from "react";
+import { ReactNode, use } from "react";
 import { FormattedMessage, defineMessage, useIntl } from "react-intl";
 
 import { List, ListItem, Typography } from "@mui/joy";
@@ -59,7 +59,7 @@ const Headline = ({ children }: HeadlineProps) => (
 
 const AboutView = () => {
   const intl = useIntl();
-  const { locale } = useContext(LocaleContext);
+  const { locale } = use(LocaleContext);
 
   const gameUrl = gameUrls[locale];
   const gameName = intl.formatMessage(CommonMessages.gameName);

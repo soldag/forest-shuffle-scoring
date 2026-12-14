@@ -112,8 +112,8 @@ const UnavailableCardsAlert = ({ result }: UnavailableCardsAlertProps) => {
         <List size="sm" marker="disc">
           {uniqueCardSpecifiers
             .slice(0, MAX_LIST_ITEMS)
-            .map(({ specifier, count }, index) => (
-              <ListItem key={index} color="warning">
+            .map(({ specifier, count }) => (
+              <ListItem key={specifier} color="warning">
                 {specifier}
                 {count > 1 && (
                   <Typography

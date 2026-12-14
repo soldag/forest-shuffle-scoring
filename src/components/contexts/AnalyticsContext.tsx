@@ -50,8 +50,11 @@ export const AnalyticsContextProvider = ({
     script.dataset.goatcounterSettings = JSON.stringify(
       GOATCOUNTER_CONFIG.settings,
     );
-    script.addEventListener("load", () => setIsReady(true));
+    const handleLoad = () => setIsReady(true);
+    script.addEventListener("load", handleLoad);
     document.body.appendChild(script);
+
+    return () => script.removeEventListener("load", handleLoad);
   }, []);
 
   useEffect(() => {
@@ -72,9 +75,9 @@ export const AnalyticsContextProvider = ({
   }, []);
 
   return (
-    <AnalyticsContext.Provider value={{ isReady, trackEvent }}>
+    <AnalyticsContext value={{ isReady, trackEvent }}>
       {children}
-    </AnalyticsContext.Provider>
+    </AnalyticsContext>
   );
 };
 

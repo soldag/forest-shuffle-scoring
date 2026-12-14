@@ -1,4 +1,4 @@
-import { useContext } from "react";
+import { use } from "react";
 import { FormattedMessage } from "react-intl";
 
 import AdsClickIcon from "@mui/icons-material/AdsClick";
@@ -20,7 +20,7 @@ const ExchangeCardTooltip = ({
   disabled,
   ...otherProps
 }: ExchangeCardTooltipProps) => {
-  const { showExchangeCardTooltip } = useContext(TutorialContext);
+  const { showExchangeCardTooltip } = use(TutorialContext);
 
   return (
     <TutorialTooltip

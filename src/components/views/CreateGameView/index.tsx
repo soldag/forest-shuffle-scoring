@@ -1,4 +1,4 @@
-import { useContext, useEffect } from "react";
+import { use, useEffect } from "react";
 import { FormProvider, useForm, useWatch } from "react-hook-form";
 import { useLocalStorage } from "usehooks-ts";
 import { useLocation } from "wouter";
@@ -21,8 +21,8 @@ import { CreateGameFormFields } from "./types";
 
 const CreateGameView = () => {
   const [, navigate] = useLocation();
-  const { dispatch } = useContext(GameContext);
-  const { checkForUpdate } = useContext(AppUpdateContext);
+  const { dispatch } = use(GameContext);
+  const { checkForUpdate } = use(AppUpdateContext);
 
   const [defaultGameBoxes, persistGameBoxes] = useLocalStorage<GameBox[]>(
     "gameBoxes",

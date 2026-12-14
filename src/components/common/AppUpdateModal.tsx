@@ -1,4 +1,4 @@
-import { useContext } from "react";
+import { use } from "react";
 import { FormattedMessage } from "react-intl";
 
 import {
@@ -15,7 +15,7 @@ import AppUpdateContext from "@/components/contexts/AppUpdateContext";
 
 const AppUpdateModal = () => {
   const { isUpdateAvailable, wasUpdateRejected, applyUpdate, rejectUpdate } =
-    useContext(AppUpdateContext);
+    use(AppUpdateContext);
 
   return (
     <Modal

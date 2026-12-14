@@ -1,4 +1,4 @@
-import { useContext } from "react";
+import { use } from "react";
 import { Redirect } from "wouter";
 
 import GameContext from "@/components/contexts/GameContext";
@@ -12,7 +12,7 @@ export const requireGame = <T extends RequireGameProps>(
   WrappedComponent: React.ComponentType<T>,
 ) => {
   const Component = (props: Omit<T, "game">) => {
-    const { game } = useContext(GameContext);
+    const { game } = use(GameContext);
     if (!game) {
       return <Redirect to="/" />;
     }

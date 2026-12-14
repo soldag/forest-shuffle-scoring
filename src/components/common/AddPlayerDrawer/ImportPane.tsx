@@ -1,4 +1,4 @@
-import { useCallback, useContext, useEffect, useState } from "react";
+import { use, useCallback, useEffect, useState } from "react";
 import { FormattedMessage, defineMessages, useIntl } from "react-intl";
 
 import { Box, Button, Stack, Typography } from "@mui/joy";
@@ -45,7 +45,7 @@ interface ImportPaneProps {
 
 const ImportPane = ({ game, isActive, onSubmit }: ImportPaneProps) => {
   const intl = useIntl();
-  const { trackEvent } = useContext(AnalyticsContext);
+  const { trackEvent } = use(AnalyticsContext);
 
   const [errorResult, setErrorResult] =
     useState<ErrorPlayerImportResult | null>(null);

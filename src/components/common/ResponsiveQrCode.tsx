@@ -15,10 +15,10 @@ const ResponsiveQrCode = ({ data, sx }: ResponsiveQrCodeProps) => {
   const theme = useTheme();
 
   const containerRef = useRef<HTMLDivElement>(null);
-  const qrCode = useRef<QRCodeStyling>(new QRCodeStyling());
+  const qrCodeRef = useRef<QRCodeStyling>(new QRCodeStyling());
 
   useEffect(() => {
-    qrCode.current.update({
+    qrCodeRef.current.update({
       data,
       type: "svg",
       width: 1024,
@@ -42,7 +42,7 @@ const ResponsiveQrCode = ({ data, sx }: ResponsiveQrCodeProps) => {
         margin: 25,
       },
     });
-    qrCode.current.applyExtension((svg) => {
+    qrCodeRef.current.applyExtension((svg) => {
       svg.style.width = "100%";
       svg.style.height = "100%";
       svg.style.borderRadius = theme.radius.sm;
@@ -51,7 +51,7 @@ const ResponsiveQrCode = ({ data, sx }: ResponsiveQrCodeProps) => {
 
     if (containerRef.current) {
       containerRef.current?.replaceChildren();
-      qrCode.current.append(containerRef.current);
+      qrCodeRef.current.append(containerRef.current);
     }
   }, [data, theme]);
 
