@@ -20,7 +20,7 @@ export default defineConfig(
   eslintConfigPrettier,
   prettierPlugin,
   {
-    ignores: [".vite/", "coverage/", "dist/"],
+    ignores: [".vite/", "coverage/", "dist/", "storybook-static/"],
   },
   {
     files: ["**/*.{ts,tsx,js,jsx,mjs,cjs}"],
