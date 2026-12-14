@@ -14,10 +14,10 @@ const PlayerNameInput = ({
 }: PlayerNameInputProps & { ref?: React.Ref<HTMLInputElement> }) => (
   <Input
     {...props}
-    ref={ref}
     startDecorator={<PersonIcon />}
     slotProps={{
       input: {
+        ref,
         maxLength: MAX_PLAYER_NAME_LENGTH,
       },
     }}

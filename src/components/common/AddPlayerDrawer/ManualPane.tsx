@@ -39,7 +39,9 @@ const ManualPane = ({ game, isActive, onSubmit }: ManualPaneProps) => {
   );
 
   useEffect(() => {
-    if (!isActive) {
+    if (isActive) {
+      form.setFocus("playerName");
+    } else {
       form.reset();
     }
   }, [isActive, form]);
