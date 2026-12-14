@@ -1,7 +1,7 @@
 import colors from "colors";
 import fs from "fs";
 import { glob } from "glob";
-import _ from "lodash";
+import * as _ from "lodash-es";
 import path from "path";
 import { fileURLToPath } from "url";
 

@@ -1,8 +1,9 @@
+import eslintReact from "@eslint-react/eslint-plugin";
 import eslint from "@eslint/js";
 import eslintConfigPrettier from "eslint-config-prettier";
-import importPlugin from "eslint-plugin-import";
+import { createTypeScriptImportResolver } from "eslint-import-resolver-typescript";
+import importPlugin from "eslint-plugin-import-x";
 import prettierPlugin from "eslint-plugin-prettier/recommended";
-import react from "eslint-plugin-react";
 import reactHooks from "eslint-plugin-react-hooks";
 import reactRefresh from "eslint-plugin-react-refresh";
 import { defineConfig } from "eslint/config";
@@ -12,8 +13,7 @@ import tseslint from "typescript-eslint";
 export default defineConfig(
   eslint.configs.recommended,
   tseslint.configs.recommended,
-  react.configs.flat.recommended,
-  react.configs.flat["jsx-runtime"],
+  eslintReact.configs["recommended-typescript"],
   reactHooks.configs.flat.recommended,
   importPlugin.flatConfigs.recommended,
   importPlugin.flatConfigs.react,
@@ -37,7 +37,6 @@ export default defineConfig(
       },
     },
     plugins: {
-      react,
       "react-refresh": reactRefresh,
     },
     rules: {
@@ -75,20 +74,19 @@ export default defineConfig(
         },
       ],
 
-      "react/react-in-jsx-scope": "off",
-
       "react-hooks/rules-of-hooks": "error",
       "react-hooks/exhaustive-deps": "warn",
       "react-hooks/set-state-in-effect": "off",
+      "@eslint-react/set-state-in-effect": "off",
 
       "react-refresh/only-export-components": [
         "warn",
         { allowConstantExport: true },
       ],
 
-      "import/no-cycle": "error",
-      "import/no-relative-packages": "error",
-      "import/no-unresolved": [
+      "import-x/no-cycle": "error",
+      "import-x/no-relative-packages": "error",
+      "import-x/no-unresolved": [
         "error",
         {
           ignore: ["^virtual:pwa-register"],
@@ -96,12 +94,7 @@ export default defineConfig(
       ],
     },
     settings: {
-      "react": {
-        version: "detect",
-      },
-      "import/resolver": {
-        typescript: true,
-      },
+      "import-x/resolver-next": [createTypeScriptImportResolver()],
     },
   },
   {

@@ -42,8 +42,7 @@ export interface ErrorPlayerImportResult {
 }
 
 export type PlayerImportResult =
-  | SuccessPlayerImportResult
-  | ErrorPlayerImportResult;
+  SuccessPlayerImportResult | ErrorPlayerImportResult;
 
 export const importPlayer = (
   game: Game,

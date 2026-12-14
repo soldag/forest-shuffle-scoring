@@ -40,6 +40,10 @@ export default defineConfig({
     ),
     "import.meta.env.COMMIT_HASH": JSON.stringify(commitHash),
   },
+  legacy: {
+    // shortcut: react-countup is CJS-only and its default import breaks under Vite 8 interop, drop once it ships ESM
+    inconsistentCjsInterop: true,
+  },
   resolve: {
     alias: {
       "@": path.resolve(path.dirname(fileURLToPath(import.meta.url)), "src"),
