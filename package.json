@@ -7,11 +7,11 @@
   "devEngines": {
     "runtime": {
       "name": "node",
-      "version": "^25"
+      "version": "^26"
     },
     "packageManager": {
       "name": "npm",
-      "version": "^11"
+      "version": "^11 || ^12"
     }
   },
   "scripts": {
